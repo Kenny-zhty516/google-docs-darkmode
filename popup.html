@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <div class="header">
+      <div>
+        <h1>Dark Mode</h1>
+        <p class="subtitle">for Google Docs</p>
+      </div>
+    </div>
+
+    <div class="toggle-row">
+      <span class="toggle-label">Enable dark mode</span>
+      <label class="switch">
+        <input type="checkbox" id="toggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-label">Theme</div>
+    <div class="theme-options">
+      <label class="theme-card">
+        <input type="radio" name="theme" value="true-dark">
+        <div class="theme-preview">
+          <div class="swatch" style="background:#0a0a0a"></div>
+          <div class="swatch" style="background:#1a1a1a"></div>
+          <div class="swatch-text" style="color:#ffffff">Aa</div>
+        </div>
+        <span class="theme-name">True Dark</span>
+      </label>
+      <label class="theme-card">
+        <input type="radio" name="theme" value="softer-dark">
+        <div class="theme-preview">
+          <div class="swatch" style="background:#1e1e1e"></div>
+          <div class="swatch" style="background:#2d2d2d"></div>
+          <div class="swatch-text" style="color:#e0e0e0">Aa</div>
+        </div>
+        <span class="theme-name">Softer</span>
+      </label>
+      <label class="theme-card">
+        <input type="radio" name="theme" value="nord">
+        <div class="theme-preview">
+          <div class="swatch" style="background:#2e3440"></div>
+          <div class="swatch" style="background:#3b4252"></div>
+          <div class="swatch-text" style="color:#88c0d0">Aa</div>
+        </div>
+        <span class="theme-name">Nord</span>
+      </label>
+    </div>
+
+    <div id="controls" class="controls-hidden">
+      <div class="divider"></div>
+      <div class="section-label">Adjustments</div>
+
+      <div class="slider-row">
+        <span class="slider-label">Brightness</span>
+        <input type="range" id="brightness" min="50" max="150" value="100">
+        <span class="slider-value" id="brightness-val">100</span>
+      </div>
+      <div class="slider-row">
+        <span class="slider-label">Contrast</span>
+        <input type="range" id="contrast" min="50" max="150" value="100">
+        <span class="slider-value" id="contrast-val">100</span>
+      </div>
+      <div class="slider-row">
+        <span class="slider-label">Sepia</span>
+        <input type="range" id="sepia" min="0" max="100" value="0">
+        <span class="slider-value" id="sepia-val">0</span>
+      </div>
+      <div class="slider-row">
+        <span class="slider-label">Grayscale</span>
+        <input type="range" id="grayscale" min="0" max="100" value="0">
+        <span class="slider-value" id="grayscale-val">0</span>
+      </div>
+
+      <button id="reset-btn" class="reset-btn">Reset to defaults</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <button id="show-fab" class="show-fab-btn" style="display:none">
+      Show floating button on page
+    </button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

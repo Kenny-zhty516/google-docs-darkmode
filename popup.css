@@ -1,0 +1,111 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 300px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #1a1a1a;
+  color: #ccc;
+  overflow: hidden;
+}
+
+.popup {
+  padding: 18px;
+  animation: popupIn 0.2s ease both;
+}
+
+@keyframes popupIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.header { display: flex; align-items: flex-start; justify-content: space-between; }
+h1 { font-size: 17px; font-weight: 700; color: #fff; letter-spacing: -0.3px; }
+.subtitle { font-size: 11px; color: #666; margin-top: 1px; }
+.badge {
+  font-size: 9px; background: #2a5a2a; color: #6fcf6f; padding: 2px 6px;
+  border-radius: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+.toggle-row { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
+.toggle-label { font-size: 13px; color: #ddd; }
+
+.switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; cursor: pointer; inset: 0;
+  background-color: #333; border-radius: 24px; transition: background-color 0.2s;
+}
+.slider::before {
+  content: ""; position: absolute; height: 20px; width: 20px; left: 2px; bottom: 2px;
+  background-color: #fff; border-radius: 50%; transition: transform 0.2s;
+}
+.switch input:checked + .slider { background-color: #7cacf8; }
+.switch input:checked + .slider::before { transform: translateX(20px); }
+
+.divider { height: 1px; background: #262626; margin: 14px 0; }
+
+.section-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1px; color: #555; margin-bottom: 10px;
+}
+
+.theme-options { display: flex; gap: 8px; }
+.theme-card { flex: 1; cursor: pointer; text-align: center; }
+.theme-card input[type="radio"] { display: none; }
+.theme-preview {
+  position: relative; height: 48px; border-radius: 10px; overflow: hidden;
+  border: 2px solid #262626; transition: border-color 0.15s; display: flex;
+}
+.theme-card input:checked ~ .theme-preview { border-color: #7cacf8; }
+.theme-card:hover .theme-preview { border-color: #444; }
+.swatch { flex: 1; }
+.swatch-text {
+  position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; font-size: 16px; font-weight: 700;
+}
+.theme-name { display: block; font-size: 10px; margin-top: 5px; color: #666; }
+.theme-card input:checked ~ .theme-name { color: #7cacf8; }
+
+/* Sliders */
+.slider-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.slider-label { font-size: 11px; color: #777; width: 62px; flex-shrink: 0; }
+.slider-value { font-size: 11px; color: #555; width: 28px; text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  flex: 1; height: 4px; background: #333; border-radius: 4px; outline: none; cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #7cacf8; cursor: pointer; border: 2px solid #1a1a1a;
+}
+
+/* Controls slide animation */
+#controls {
+  overflow: hidden;
+  max-height: 300px;
+  opacity: 1;
+  transition: max-height 0.3s ease, opacity 0.2s ease;
+}
+.controls-hidden {
+  max-height: 0 !important;
+  opacity: 0 !important;
+}
+
+.reset-btn {
+  background: none; border: 1px solid #333; color: #666;
+  font-size: 11px; padding: 6px 12px; border-radius: 6px;
+  cursor: pointer; font-family: inherit; transition: all 0.15s;
+  margin-left: auto; display: block; margin-top: 4px;
+}
+.reset-btn:hover { border-color: #555; color: #aaa; }
+
+.show-fab-btn {
+  width: 100%; padding: 10px; margin-top: 12px;
+  background: #1f1f1f; border: 1px solid #333; border-radius: 8px;
+  color: #888; font-size: 12px; cursor: pointer; font-family: inherit;
+  transition: background 0.15s, color 0.15s;
+}
+.show-fab-btn:hover { background: #2a2a2a; color: #ccc; }
